@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>သီတင်းကျွတ် လပြည့်နေ့ အမှတ်တရ 🌕</title>
+ 
+   
+    <!-- Load Lucide Icons for subtle modern touches -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/res/bootstrap@5.2.0.min (2).css">
+    <script src="/res/d3@7.6.1.min.js"></script>
+    <link rel="stylesheet" href="/res/chartist.min.css">
+       <!-- Load Tailwind CSS -->
+     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ---------------------------------- */
+        /* Custom Myanmar/Thadingyut Styling */
+        /* ---------------------------------- */
+
+        /* Color Palette & Base */
+        :root {
+            --color-ivory: #fffaee;
+            --color-soft-gold: #f0e68c;
+            --color-warm-yellow: #ffdd6e;
+            --color-candle-orange: #ffa500;
+            --color-text-dark: #333333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-ivory);
+            color: var(--color-text-dark);
+            min-height: 100vh;
+        }
+
+        /* Traditional Pattern Background (Subtle Acheik/Lotus Texture) */
+        .traditional-bg {
+            background-image: 
+                radial-gradient(var(--color-candle-orange) 1px, transparent 1px),
+                radial-gradient(var(--color-soft-gold) 1px, transparent 1px);
+            background-size: 80px 80px;
+            background-position: 0 0, 40px 40px;
+            opacity: 0.1; /* Keep it very subtle and calm */
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+        }
+
+        /* Candlelight Glow Effect for Cards */
+        .candle-glow-shadow {
+            box-shadow: 0 4px 15px rgba(255, 221, 110, 0.4), 0 0 10px rgba(255, 165, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .candle-glow-shadow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 221, 110, 0.6), 0 0 15px rgba(255, 165, 0, 0.4);
+        }
+
+        /* Floating Lantern Animation (Hero) */
+        .lantern-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+        }
+
+        .lantern {
+            position: absolute;
+            background: radial-gradient(circle, var(--color-warm-yellow) 10%, var(--color-candle-orange) 50%, transparent 80%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatUp 15s infinite ease-out;
+        }
+
+        /* Myanmar Font Simulation for Elegance */
+        .myanmar-heading {
+            letter-spacing: 0.05em; 
+            font-weight: 900;
+        }
+
+        /* Photo Fade-In Animation */
+        .photo-card {
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        img{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Global Background Pattern -->
+    <div class="traditional-bg"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-center">
+            <h1 class="text-3xl sm:text-4xl myanmar-heading text-orange-600">
+                သီတင်းကျွတ် လပြည့်နေ့ အမှတ်တရ 🌕
+            </h1>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section: Full Moon & Lanterns -->
+        <section id="hero" class="relative overflow-hidden py-24 md:py-32 text-center" style="background: linear-gradient(180deg, var(--color-ivory) 50%, rgba(255, 250, 238, 0.8) 100%);">
+            
+            <!-- Floating Lantern Animation Container -->
+            <div class="lantern-container">
+                <!-- Lanterns positioned randomly -->
+                <div class="lantern" style="width: 15px; height: 15px; left: 10%; animation-delay: 0s;"></div>
+                <div class="lantern" style="width: 20px; height: 20px; left: 40%; animation-delay: 5s;"></div>
+                <div class="lantern" style="width: 10px; height: 10px; left: 70%; animation-delay: 2s;"></div>
+                <div class="lantern" style="width: 25px; height: 25px; left: 25%; animation-delay: 8s;"></div>
+                <div class="lantern" style="width: 18px; height: 18px; left: 85%; animation-delay: 4s;"></div>
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-4">
+                <div class="w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-6 rounded-full flex items-center justify-center" 
+                     style="background: #fff; box-shadow: 0 0 30px #fff, 0 0 50px var(--color-soft-gold);">
+                    <i data-lucide="moon" class="w-16 h-16 text-yellow-500 fill-yellow-500"></i>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-4 myanmar-heading text-yellow-700">
+                    ဖူးမြော်ကြည်ညိုဖွယ်ရာ အမှတ်တရ ပုံရိပ်များ
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    ဘုရားပူဇော်ခြင်း၊မီးထွန်းညှိခြင်းတို့ဖြင့် ပျော်ရွှင်စွာ ဆင်နွှဲခဲ့ကြသော သီတင်းကျွတ်ညချမ်း၏ အလှပဆုံး ပုံရိပ်များ စုစည်းမှု။
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-20 md:py-28 max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Photo Card 1: Pagoda Lighting -->
+                <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.1s;">
+                    <img src="IMG_20251006_182242.jpg" onerror="this.src='https://placehold.co/600x400/fff3e0/333?text=ဘုရားမီးပူဇော်'" alt="ဘုရားမီးပူဇော်ခြင်း" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700">ဘုရားမီးပူဇော်ခြင်း</p>
+                </div>
+
+                <!-- Photo Card 2: Floating Lanterns -->
+                <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.2s;">
+                    <img src="IMG_20251006_182706.jpg" onerror="this.src='https://placehold.co/600x400/fff3e0/333?text=မီးပုံးပျံလွှတ်တင်'" alt="မီးပုံးပျံလွှတ်တင်ခြင်း" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                </div>
+
+                <!-- Photo Card 3: Traditional Sweets -->
+                <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.3s;">
+                    <img src="IMG_20251006_183519.jpg" onerror="this.src='https://placehold.co/600x400/fff3e0/333?text=ရိုးရာမုန့်များ'" alt="ရိုးရာမုန့်များ" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                </div>
+
+        <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.3s;">
+                    <img src="New Project [0DA9EFB].png" onerror="this.src='https://placehold.co/600x400/fff3e0/333?text=ရိုးရာမုန့်များ'" alt="ရိုးရာမုန့်များ" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                </div>
+        <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.3s;">
+                    <img src="IMG_20251006_182917.jpg"  class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                </div>
+
+                <!-- Photo Card 4: Family Gathering -->
+                <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.4s;">
+                    <img src="IMG_20251006_184036.jpg" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700"></p>
+                </div>
+   <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.4s;">
+                    <img src="IMG_20251007_190123.jpg" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700"></p>
+                </div>
+   <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.4s;">
+                    <img src="IMG_20251007_190252.jpg" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700"></p>
+                </div>
+   <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.4s;">
+                    <img src="IMG_20251007_190341.jpg" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700"></p>
+                </div>
+
+                <!-- Photo Card 5: Offering Candles -->
+                <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.5s;">
+                    <img src="IMG_20251006_184946.jpg" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700">ဖယောင်းတိုင်နှင့် ပန်းမာန်ပူဇော်ခြင်း (Candle Offering)</p>
+                </div>
+
+                <!-- Photo Card 6: Group Photo -->
+                <div class="photo-card digital-card p-3 rounded-xl bg-white candle-glow-shadow" style="animation-delay: 0.6s;">
+                    <img src="IMG_20251006_182821.jpg" onerror="this.src='https://placehold.co/600x400/fff3e0/333?text=သူငယ်ချင်းများ+အမှတ်တရ'" alt="သူငယ်ချင်းများအမှတ်တရ" class="w-full h-auto rounded-lg object-cover mb-3 transition duration-300 hover:opacity-90">
+                    <p class="text-sm font-medium text-center text-gray-700">သူငယ်ချင်းများနှင့် အမှတ်တရ (Group Photo)</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 mt-10 border-t border-gray-200" style="background-color: #f7f3e8;">
+        <div class="max-w-7xl mx-auto px-4 text-center text-base text-gray-600">
+            <p class="mb-2 font-semibold text-orange-600">
+                လမင်းကဲ့သို့ သန့်ရှင်းစင်ကြယ်ပါစေ။
+            </p>
+            <p class="font-bold text-yellow-700">
+                သီတင်းကျွတ်မှာပျော်ရွှင်ပါစေ။
+            </p>
+            <p class="mt-4 text-sm text-gray-500">&copy; 2025 Thadingyut Photo Gallery. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Lantern Animation Setup (remains for ambiance)
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.lantern-container');
+            if (container) {
+                // Adjust lantern animation delays for better staggering
+                const lanterns = container.querySelectorAll('.lantern');
+                lanterns.forEach((lantern) => {
+                    const randomDelay = Math.random() * 15; // 0 to 15 seconds
+                    const randomLeft = Math.random() * 90; // 0% to 90%
+                    lantern.style.animationDelay = `${randomDelay}s`;
+                    lantern.style.left = `${randomLeft}%`;
+                });
+            }
+        });
+
+        // The showMessage function (for alerts/notifications) is kept, 
+        // but currently unused since the upload button was removed.
+        function showMessage(text, bgColorClass) {
+            // Implementation for custom alert replacement, if needed later.
+            console.log(`Notification: ${text}`); 
+        }
+
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    e.preventDefault();
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
